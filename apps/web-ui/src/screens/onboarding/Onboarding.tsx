@@ -272,18 +272,14 @@ export const Onboarding = () => {
           {[
             {
               name: "Mempool.space",
-              description: "Blockchain data and transaction information",
+              description:
+                "Blockchain data, transaction information and block height (used to calculate total supply)",
               url: "https://mempool.space/docs/api/rest",
             },
             {
               name: "Binance API",
               description: "Current and historical Bitcoin pricing data",
               url: "https://dev.binance.vision/c/api-en/7",
-            },
-            {
-              name: "Blockchain.info",
-              description: "Total Bitcoin supply information",
-              url: "https://blockchain.info/q/totalbc",
             },
           ].map((source) => (
             <div

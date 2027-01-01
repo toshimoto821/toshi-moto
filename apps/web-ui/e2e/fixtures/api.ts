@@ -28,10 +28,8 @@ export class Api {
   }
 
   async mockTotalBtc() {
-    return this.mockResponse(
-      "https://blockchain.info/q/totalbc",
-      "1971957500000000"
-    );
+    // height 850263 => 19,719,575 BTC
+    return this.mockResponse("**/api/blocks/tip/height", 850263);
   }
 
   async mockRangeDiff() {

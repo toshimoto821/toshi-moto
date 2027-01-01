@@ -326,11 +326,9 @@ export const getRequestUrl = (type: string, originalArgs: any) => {
     };
   }
   if (type === "getCirculatingSupply") {
-    const url = new URL(getCirculatingSupplyQuery());
+    const pathname = getCirculatingSupplyQuery();
     return {
-      origin: url.origin,
-      pathname: url.pathname,
-      search: url.search,
+      pathname,
     };
   }
   throw new Error("unknown request type");

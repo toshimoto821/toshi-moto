@@ -34,6 +34,7 @@ export const dynamicBaseQuery: BaseQueryFn<
   if (
     endpoint === "getAddress" ||
     endpoint === "getTransactions" ||
+    endpoint === "getCirculatingSupply" ||
     endpoint === "testMempoolConnection"
   ) {
     baseUrl = selectBaseNodeUrl(state);
@@ -45,8 +46,31 @@ export const dynamicBaseQuery: BaseQueryFn<
   return baseQuery(args, api, extraOptions);
 };
 
-export const transformCirculatingSupply = (response: number) => {
-  return response / ONE_HUNDRED_MILLION;
+const HALVING_INTERVAL = 210_000;
+const INITIAL_SUBSIDY_SATS = 50 * ONE_HUNDRED_MILLION;
+
+// Supply is a pure function of block height: sum the block subsidy over
+// every block from 0 to `height`, halving every 210,000 blocks.
+export const getSupplyFromBlockHeight = (height: number) => {
+  let sats = 0;
+  let subsidy = INITIAL_SUBSIDY_SATS;
+  let remaining = height + 1;
+  while (remaining > 0 && subsidy > 0) {
+    const blocks = Math.min(remaining, HALVING_INTERVAL);
+    sats += blocks * subsidy;
+    remaining -= blocks;
+    subsidy = Math.floor(subsidy / 2);
+  }
+  return sats / ONE_HUNDRED_MILLION;
+};
+
+// the mempool host returns the tip height as plain text, e.g. "982620"
+export const transformCirculatingSupply = (response: number | string) => {
+  const height = Number(response);
+  if (!Number.isInteger(height) || height < 0) {
+    throw new Error(`invalid block height: ${response}`);
+  }
+  return getSupplyFromBlockHeight(height);
 };
 
 export const getPriceQuery = () => {
@@ -61,8 +85,7 @@ export const getPriceQuery = () => {
   return `/api/prices/simple?${queryString}`;
 };
 
-export const getCirculatingSupplyQuery = () =>
-  "https://blockchain.info/q/totalbc";
+export const getCirculatingSupplyQuery = () => "/api/blocks/tip/height";
 
 export const getAddressQuery = (args: AddressArgs) => {
   return `/api/address/${args.address}`;
