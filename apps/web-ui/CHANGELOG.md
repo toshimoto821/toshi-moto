@@ -1,4 +1,17 @@
 # UI Changelog
+## [1.37.4](https://github.com/toshimoto821/toshi-moto/compare/web-ui-1.37.3...web-ui-1.37.4) (2027-01-01)
+
+  |      |     |
+  |  --- | --- |
+  |![Image 0](https://api.webshotarchive.com/api/image/path/dist/.playwright/screenshots/pages-homepage-tags--fullpage--chromium/homepage.png?&projectId=673fc8a05aecc1e3059940e8&tag=1.37.4)|![Image 1](https://api.webshotarchive.com/api/image/path/dist/.playwright/screenshots/pages-onboarding-tags--fullpage--chromium/onboarding.png?projectId=673fc8a05aecc1e3059940e8&tag=1.37.4)|
+
+  
+
+
+### 🐞 Bug Fixes
+
+* **web-ui:** derive btc supply from mempool host block height ([f5d56bc](https://github.com/toshimoto821/toshi-moto/commit/f5d56bcf034f7056691ad452baeb6971f56a4e56))
+
 ## [1.37.3](https://github.com/toshimoto821/toshi-moto/compare/web-ui-1.37.2...web-ui-1.37.3) (2026-06-18)
 
   |      |     |
