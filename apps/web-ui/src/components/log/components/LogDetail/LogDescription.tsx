@@ -17,16 +17,9 @@ export const LogDescription = (props: ILogDescription) => {
         <Separator className="mb-4 dark:bg-[#404040]" />
         <div className="mb-4">
           <Text className="dark:text-gray-300">
-            This request fetches the current supply of Bitcoin from{" "}
-            <a
-              href="https://blockchain.info/q/totalbc"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-500 dark:text-blue-400 hover:underline"
-            >
-              blockchain.info
-            </a>
-            . This is the total amount of Bitcoin that has ever been mined.
+            This request fetches the current block height from your mempool
+            host. The supply is calculated from the height by adding up the
+            block subsidy of every block mined so far.
           </Text>
         </div>
       </div>
